@@ -38,6 +38,23 @@ def mult(x: Z, y: Z): Z = {
     return sum
 }
 
+/*
+Use induction to prove that multRec(x, y) terminates for all
+y >= 0
+
+Base case. We must prove that multRec(x, y) terminates for the smallest
+y in our domain, y = 0. We immediately return in this case, so the function terminates.
+
+Inducive ste. We assume the inductive hypothesis, that  multRec(x, k)
+terminates for some fixed k >= 0. We must prove that multRec(x, k+1)
+terminates. We would go into the else wince k+1 woould be no smalller
+than 1. The recursive call would be multRec(x, k+1-1), which is really
+multRec(x, k), which terminates from our inductive hypothesis.
+The funciton then returns, so we terminate here as well.
+
+*/
+
+//wnated to find x*y by doing x + x + x ... + x a total of y times
 def multRec(x: Z, y: Z): Z = {
     Contract(
         Requires(y >= 0),
@@ -46,9 +63,11 @@ def multRec(x: Z, y: Z): Z = {
 
     var answer: Z = 0
 
+    //y == 0 was our base case
     if (y == 0) {
         answer = 0
     } else {
+        //is our recursive case
         var temp: Z = mult(x, y-1)
         answer = x + temp
     }

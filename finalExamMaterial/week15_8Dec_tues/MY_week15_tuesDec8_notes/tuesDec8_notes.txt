@@ -57,22 +57,28 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    age >= 0
 
---> setAge precondition?
+--> setAge precondition? a >=0
 
---> setAge postcondition?
+
+--> setAge postcondition? age == a
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
+        parameters: make sure to only allow parameters that won't
+            violate the invariants
 
     - Modifies: list any global variables that are changed
+        say that a global variable has changed
 
     - Ensures: describe impact of function on global variables
         Use In(globalVariable) to reference global variable
         value at beginning of function
+        describe how each global variable changes by the end of the function
 
 
 
@@ -156,27 +162,40 @@ Functions:
 
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
+        NO, rotate would be false because we are only changing speed
 
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+        Yes (and on should be set to true)
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
+        NO, can only change the speed by 1 at a time
 
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
+        Yes
 
     Fan on, speed 3, rotate on. Can we call makeRotate()?
+        No (because it is already rotating)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
+        No (becasue the speed is already 5)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
+        No (that speed isnt allowed)
 
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
+        Yes (and fan should be marked as off)
 
 
 
 setSpeed(speed: Z) preconditions?
+    difference between speed and curSpeed should be exactly 1
+    speed needs to be between 0 and 5
+    rotateOn -> speed >= 3
+    
 
 
     postconditions?
+        describe how we are changing curSpeed == speed
 
 ///////////////////////////
 
