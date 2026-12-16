@@ -3,6 +3,7 @@ HW 11 due tonight
 Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
     cumulative
     a bit more emphasis on programming logic, content since exam 3
+        (sequences, global invariants)
     midterm equivalent in Canvas
 
 --> I'll post review material soon
@@ -11,6 +12,8 @@ Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
 
 --> Rachel and Drake will have a review session on Tuesday, December 15
     1:30-3:30 pm in DUE 1118
+
+
 
 //////////////////////////////
 
@@ -30,8 +33,7 @@ Global variables and global invariants.
 - GLOBAL INVARIANTS specify constraints about global variables
     --> global invariants  must be true initially
 
-    --> global invariants become both a precondition and a postcondition
-    for all functions
+    --> global invariants become both a precondition and a postcondition for all functions
 
     --> functions that modify global variables must:
         - not allow parameters that could violate global invariants
@@ -220,6 +222,9 @@ Total Correctness:
 We need to show termination to achieve total correctness
 
 
+////////////////////////////////////////
+
+<-- stopped here, will continue Thursday
 
 ////////////////////////////////////////
 

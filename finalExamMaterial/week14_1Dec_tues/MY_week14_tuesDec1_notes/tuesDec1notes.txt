@@ -133,7 +133,7 @@ Contract(
 --> In(seq) the calue of the sequence at the beginning of the
     function call
 
-    deq is the value at the end of the function call
+    seq is the value at the end of the function call
 
 
 

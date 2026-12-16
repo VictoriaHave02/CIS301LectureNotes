@@ -10,8 +10,7 @@ def addToNeg(a: ZS, pos: Z): Unit = {
 
     while (i < a.size) {
         Invariant(
-            //COMPLETE THE LOOP INVARIANT BLOCK
-
+            //COMPLETE THE LOOP INVARIANT block
         )
 
         if (a(i) < 0) {
